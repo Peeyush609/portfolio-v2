@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Peeyush Gupta - B.Tech CSE Student at NSUT | Software Developer | Machine Learning Enthusiast">
+    <title>Peeyush Gupta | Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">PG</a>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon sun"><i class="fas fa-sun"></i></span>
+                    <span class="theme-icon moon"><i class="fas fa-moon"></i></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#certifications">Certifications</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="nav-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3D Particle Sphere Background -->
+    <canvas id="particleSphere" class="particle-sphere"></canvas>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-3d-object" id="hero3DObject">
+            <div class="floating-card">
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-code"></i></div>
+                    <span class="card-text">Full Stack Developer</span>
+                </div>
+            </div>
+            <div class="floating-card card-2">
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <span class="card-text">ML Enthusiast</span>
+                </div>
+            </div>
+            <div class="floating-card card-3">
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-trophy"></i></div>
+                    <span class="card-text">Top 5 CSE</span>
+                </div>
+            </div>
+            <div class="floating-card card-4">
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                    <span class="card-text">Competitive Programmer</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-greeting">Hello, I'm</p>
+                <h1 class="hero-name">Peeyush Gupta</h1>
+                <h2 class="hero-role">B.Tech Computer Science Engineer</h2>
+                <p class="hero-summary">A Top 5 CSE student at NSUT (Top 50 university-wide) with a passion for building scalable software solutions. Specialized in full-stack development, machine learning, and competitive programming.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="mailto:peeyushgupta609@gmail.com" class="btn btn-secondary">Contact Me</a>
+                </div>
+                <div class="hero-social">
+                    <a href="https://linkedin.com/in/peeyushgupta06" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/Peeyush609" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="mailto:peeyushgupta609@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-code">
+                    <div class="code-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="file-name">developer.js</span>
+                    </div>
+                    <pre class="code-content"><code><span class="keyword">const</span> <span class="variable">developer</span> = {
+  <span class="property">name</span>: <span class="string">"Peeyush Gupta"</span>,
+  <span class="property">university</span>: <span class="string">"NSUT"</span>,
+  <span class="property">cgpa</span>: <span class="number">8.91</span>,
+  <span class="property">skills</span>: [<span class="string">"MERN Stack"</span>, <span class="string">"ML"</span>, <span class="string">"CP"</span>],
+  <span class="property">passion</span>: <span class="string">"Building Impactful Solutions"</span>,
+  <span class="property">leetcode</span>: <span class="number">1850+</span>,
+  <span class="property">status</span>: <span class="string">"Open to Opportunities"</span>
+};</code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I'm a <strong>B.Tech Computer Science Engineering</strong> student at <strong>Netaji Subhas University of Technology (NSUT)</strong>, currently maintaining a <strong>CGPA of 8.91</strong>. My academic excellence is reflected in my ranking — <strong>Top 5 in CSE</strong> and <strong>Top 50 university-wide</strong> among 2,000+ students.</p>
+                    
+                    <p>My journey in technology is driven by a deep curiosity for solving complex problems. As an <strong>incoming SDE Intern at Microsoft</strong> (Summer 2026), I'm eager to apply my skills in real-world software development. I've already gained hands-on experience through internships at <strong>C-DAC Noida (Cybersecurity)</strong> and <strong>Airports Authority of India</strong>, where I worked on MERN stack applications.</p>
+                    
+                    <p>With over <strong>1,000 problems solved</strong> across LeetCode (1850+ rating, Knight) and competitive programming profiles on Codeforces and CodeChef, I constantly challenge myself to think algorithmically and optimize solutions.</p>
+                    
+                    <p>Beyond academics, I'm an active <strong>NSS volunteer</strong> with 100+ hours of community service, believing that technology should serve humanity.</p>
+                    
+                    <p>I'm always open to exciting opportunities in <strong>software development, machine learning, and cybersecurity</strong>. Let's connect and build something impactful together!</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">8.91</span>
+                        <span class="stat-label">CGPA</span>
+                        <span class="stat-detail">B.Tech CSE @ NSUT</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">Top 5</span>
+                        <span class="stat-label">CSE Rank</span>
+                        <span class="stat-detail">Among 2000+ students</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">1850+</span>
+                        <span class="stat-label">LeetCode Rating</span>
+                        <span class="stat-detail">Knight Level</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Problems Solved</span>
+                        <span class="stat-detail">LeetCode + GFG</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-laptop-code"></i> Frameworks & Libraries</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Express.js</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">MongoDB</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-brain"></i> Machine Learning</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Scikit-learn</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">CrewAI</span>
+                        <span class="skill-tag">Agentic AI</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools"></i> Tools & Platforms</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">Jupyter</span>
+                        <span class="skill-tag">Google Colab</span>
+                        <span class="skill-tag">VS Code</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-book"></i> CS Fundamentals</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Data Structures</span>
+                        <span class="skill-tag">Algorithms (DAA)</span>
+                        <span class="skill-tag">Operating Systems</span>
+                        <span class="skill-tag">DBMS</span>
+                        <span class="skill-tag">Computer Architecture</span>
+                        <span class="skill-tag">Software Engineering</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>College Management System</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/Peeyush609/College-Management-System" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">MERN Stack</span>
+                        <span class="tech-badge">React.js</span>
+                        <span class="tech-badge">Node.js</span>
+                        <span class="tech-badge">MongoDB</span>
+                    </div>
+                    <p class="project-description">A modular platform designed for triadic roles (Admin, Faculty, Student), streamlining college operations and automating attendance tracking.</p>
+                    <div class="project-highlights">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Automated attendance system reducing manual errors by 20%</li>
+                            <li>Robust user management with role-based access control</li>
+                            <li>Real-time notification framework for enhanced communication</li>
+                            <li>Scalable architecture built with React, Node.js, and MongoDB</li>
+                        </ul>
+                    </div>
+                    <div class="project-timeline">
+                        <i class="far fa-calendar-alt"></i> June 2025 – July 2025
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>Driver Drowsiness Detection</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/Peeyush609/Driver-Drowsiness-Detection" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">Machine Learning</span>
+                        <span class="tech-badge">CNN</span>
+                        <span class="tech-badge">Transfer Learning</span>
+                        <span class="tech-badge">OpenCV</span>
+                    </div>
+                    <p class="project-description">A CNN-based real-time drowsiness detection system using transfer learning to monitor driver alertness and prevent accidents.</p>
+                    <div class="project-highlights">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Haar cascade ocular detection integrated with live video analytics</li>
+                            <li>30% reduction in false positive identification rates</li>
+                            <li>Validated on MRL Eye Dataset for robustness across diverse scenarios</li>
+                            <li>Real-time alerts for improved driver safety</li>
+                        </ul>
+                    </div>
+                    <div class="project-timeline">
+                        <i class="far fa-calendar-alt"></i> March 2025
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>Advanced Tic-Tac-Toe Game</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/Peeyush609/Peeyush-s-Tic-Tac-Toe" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://peeyush609.github.io/Peeyush-s-Tic-Tac-Toe/" target="_blank" aria-label="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">HTML</span>
+                        <span class="tech-badge">CSS</span>
+                        <span class="tech-badge">JavaScript</span>
+                    </div>
+                    <p class="project-description">An augmented Tic-Tac-Toe variant with advanced rule sets, delivering sophisticated and unpredictable strategic gameplay.</p>
+                    <div class="project-highlights">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Cross-platform responsive UI with intuitive grid indicators</li>
+                            <li>Seamless browser experience with no installation required</li>
+                            <li>Engaging gameplay attracting 100+ users</li>
+                            <li>Clean, modern design with smooth interactions</li>
+                        </ul>
+                    </div>
+                    <div class="project-timeline">
+                        <i class="far fa-calendar-alt"></i> June 2024
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <h2 class="section-title">Experience & Internships</h2>
+            <div class="timeline">
+                <!-- Experience 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Incoming SDE Intern</h3>
+                            <span class="company">Microsoft</span>
+                        </div>
+                        <span class="timeline-date">June 2026 – July 2026</span>
+                        <p class="timeline-description">Software Development Engineer Intern — role and project details to be finalized.</p>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Virtual Intern – Ethical Hacking & Penetration Testing</h3>
+                            <span class="company">C-DAC Noida, MeitY GoI</span>
+                        </div>
+                        <span class="timeline-date">July 2025 – August 2025</span>
+                        <p class="timeline-description">Completed intensive training under the Cyber Gyan Project with hands-on exposure to:</p>
+                        <ul class="timeline-details">
+                            <li>Ethical hacking methodologies and best practices</li>
+                            <li>Penetration testing techniques and tools</li>
+                            <li>Cybersecurity fundamentals and threat analysis</li>
+                            <li>Vulnerability assessment and reporting</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>IT Intern</h3>
+                            <span class="company">Airports Authority of India (AAI), New Delhi</span>
+                        </div>
+                        <span class="timeline-date">June 2025 – July 2025</span>
+                        <p class="timeline-description">Contributed to aviation data management and full-stack development:</p>
+                        <ul class="timeline-details">
+                            <li>Analyzed aviation data storage architectures for scalability</li>
+                            <li>Developed MERN stack applications improving data accessibility</li>
+                            <li>Built platform for retrieving historical and operational Indian airport data</li>
+                            <li>Collaborated with cross-functional teams on data integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements" id="achievements">
+        <div class="container">
+            <h2 class="section-title">Achievements</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h3>Top 5 CSE Ranking</h3>
+                        <p>Ranked <strong>Top 5 in CSE</strong> and <strong>Top 50 university-wide</strong> among 2,000+ students at NSUT</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h3>JEE Mains 98+ Percentile</h3>
+                        <p>Scored <strong>98+ percentile</strong> in JEE Mains among 1.1M+ candidates, securing admission to NSUT</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h3>NSS Volunteer</h3>
+                        <p>Completed <strong>100+ hours</strong> of community service as an active NSS volunteer at NSUT</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h3>Competitive Programming</h3>
+                        <p>Solved <strong>1000+ problems</strong> on LeetCode (1850+ rating, Knight) and GFG</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h3>Codeforces</h3>
+                        <p><strong>Pupil rating</strong> (1353) with consistent participation in contests</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h3>CodeChef</h3>
+                        <p><strong>3-star rating</strong> (peak 1683) demonstrating strong algorithmic skills</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="certifications" id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="certifications-grid">
+                <a href="https://drive.google.com/file/d/1SzXxhk-2F_6vZWoN19B9UzrBeJ4AulGV/view?usp=drive_link" target="_blank" class="certification-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>Deloitte Australia Cyber Job Simulation</h3>
+                        <p>Forage</p>
+                    </div>
+                    <i class="fas fa-external-link-alt cert-link"></i>
+                </a>
+
+                <a href="https://drive.google.com/file/d/1H51TtYFhXI4mWGnBjNqgNAnVe-ijiZp6/view?usp=sharing" target="_blank" class="certification-card">
+                    <div class="cert-icon">
+                        <i class="fab fa-aws"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>Introducing Generative AI with AWS</h3>
+                        <p>Udacity</p>
+                    </div>
+                    <i class="fas fa-external-link-alt cert-link"></i>
+                </a>
+
+                <a href="https://drive.google.com/file/d/1dit37JkXUIcNxbI99BieJF9J-UzFBeF1/view?usp=drive_link" target="_blank" class="certification-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>Supervised Machine Learning: Regression and Classification</h3>
+                        <p>DeepLearning.AI, Stanford Online — Coursera</p>
+                    </div>
+                    <i class="fas fa-external-link-alt cert-link"></i>
+                </a>
+
+                <a href="https://drive.google.com/file/d/1vDzawO6rCR1HcYbltvkDEVtSJriGAfqN/view?usp=drive_link" target="_blank" class="certification-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>Advanced Learning Algorithms</h3>
+                        <p>DeepLearning.AI, Stanford Online — Coursera</p>
+                    </div>
+                    <i class="fas fa-external-link-alt cert-link"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-intro">I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology. Feel free to reach out!</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <a href="mailto:peeyushgupta609@gmail.com" class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>peeyushgupta609@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <a href="https://linkedin.com/in/peeyushgupta06" target="_blank" class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>LinkedIn</h3>
+                            <p>linkedin.com/in/peeyushgupta06</p>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/Peeyush609" target="_blank" class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>GitHub</h3>
+                            <p>github.com/Peeyush609</p>
+                        </div>
+                    </a>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>+91-7042023082</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2025 Peeyush Gupta. All rights reserved.</p>
+                    <p>Designed with <i class="fas fa-heart"></i> by Peeyush Gupta</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://linkedin.com/in/peeyushgupta06" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/Peeyush609" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="mailto:peeyushgupta609@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
