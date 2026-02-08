@@ -11,15 +11,32 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" data-scrolled="false">
         <div class="nav-container">
             <a href="#" class="nav-logo">PG</a>
             <div class="nav-right">
+                <button class="terminal-toggle" id="terminalToggle" aria-label="Toggle terminal" title="Press ~ or click to open terminal">
+                    <i class="fas fa-terminal"></i>
+                </button>
+                <!-- Terminal Hint Tooltip -->
+                <div class="terminal-hint" id="terminalHint">
+                    <span class="terminal-hint-text">Try: type 'projects', 'about', 'skills'...</span>
+                    <button class="terminal-hint-dismiss" id="terminalHintDismiss">&times;</button>
+                </div>
+                <!-- Ambient Music Toggle -->
+                <button class="music-toggle" id="musicToggle" aria-label="Toggle background music" title="Toggle ambient music">
+                    <i class="fas fa-music"></i>
+                    <span class="music-off-icon"><i class="fas fa-volume-mute"></i></span>
+                </button>
+                <!-- Go to Start Button -->
+                <button class="go-to-start" id="goToStart" aria-label="Go to start" title="Go to top">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
                     <span class="theme-icon sun"><i class="fas fa-sun"></i></span>
                     <span class="theme-icon moon"><i class="fas fa-moon"></i></span>
                 </button>
-                <ul class="nav-menu">
+                <ul class="nav-menu nav-menu-visible">
                     <li><a href="#about">About</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#projects">Projects</a></li>
@@ -37,11 +54,74 @@
         </div>
     </nav>
 
+    <!-- Terminal Overlay -->
+    <div class="terminal-overlay" id="terminalOverlay">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-controls">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                </div>
+                <div class="terminal-title">developer@peeyush:~/portfolio</div>
+                <button class="terminal-close" id="terminalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+                <div class="terminal-output">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command">help</span>
+                    </div>
+                    <div class="terminal-help">
+                        <p>Available commands:</p>
+                        <ul>
+                            <li><kbd>about</kbd> - Navigate to About section</li>
+                            <li><kbd>skills</kbd> - View technical skills</li>
+                            <li><kbd>projects</kbd> - See featured projects</li>
+                            <li><kbd>experience</kbd> - Work experience</li>
+                            <li><kbd>achievements</kbd> - Achievements & awards</li>
+                            <li><kbd>contact</kbd> - Get in touch</li>
+                            <li><kbd>clear</kbd> - Clear terminal</li>
+                            <li><kbd>help</kbd> - Show this message</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="terminal-input-line">
+                    <span class="terminal-prompt">visitor@peeyush:~$</span>
+                    <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" spellcheck="false" autofocus>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ambient Background Music (OFF by default) -->
+    <audio id="ambientMusic" loop>
+        <source src="./assets/bgm.mp3" type="audio/mp3">
+    </audio>
+
+
+    <!-- Terminal Guide Popup -->
+    <div class="terminal-guide-popup" id="terminalGuidePopup">
+        <div class="terminal-guide-content">
+            <div class="terminal-guide-header">
+                <i class="fas fa-terminal"></i>
+                <span>Portfolio Guide</span>
+            </div>
+            <div class="terminal-guide-body">
+                <p>Navigate this portfolio using the terminal!</p>
+                <p class="terminal-guide-hint">Try typing: <code>about</code>, <code>projects</code>, <code>skills</code>, or <code>contact</code></p>
+                <p class="terminal-guide-hint">Or click the terminal icon <i class="fas fa-terminal"></i> to open</p>
+            </div>
+            <button class="terminal-guide-dismiss" id="terminalGuideDismiss">Got it!</button>
+        </div>
+    </div>
+
     <!-- 3D Particle Sphere Background -->
     <canvas id="particleSphere" class="particle-sphere"></canvas>
 
     <!-- Hero Section -->
-    <section class="hero" id="hero">
+    <section class="hero" id="hero" data-parallax="true">
+        <div class="hero-bg-grid"></div>
         <div class="hero-3d-object" id="hero3DObject">
             <div class="floating-card">
                 <div class="card-content">
@@ -111,7 +191,7 @@
     </section>
 
     <!-- About Section -->
-    <section class="about" id="about">
+    <section class="about" id="about" data-scroll-reveal="true">
         <div class="container">
             <h2 class="section-title">About Me</h2>
             <div class="about-content">
@@ -153,9 +233,18 @@
     </section>
 
     <!-- Skills Section -->
-    <section class="skills" id="skills">
+    <section class="skills" id="skills" data-scroll-reveal="true">
         <div class="container">
             <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-visualization">
+                <canvas id="skillGraph" class="skill-graph"></canvas>
+                <div class="skill-info-panel" id="skillInfoPanel">
+                    <div class="skill-info-content">
+                        <h3 id="skillTitle">Hover over nodes</h3>
+                        <p id="skillDescription">Explore skill connections</p>
+                    </div>
+                </div>
+            </div>
             <div class="skills-grid">
                 <div class="skill-category">
                     <h3><i class="fas fa-code"></i> Programming Languages</h3>
@@ -217,7 +306,7 @@
     </section>
 
     <!-- Projects Section -->
-    <section class="projects" id="projects">
+    <section class="projects" id="projects" data-scroll-reveal="true">
         <div class="container">
             <h2 class="section-title">Featured Projects</h2>
             <div class="projects-grid">
@@ -312,7 +401,7 @@
     </section>
 
     <!-- Experience Section -->
-    <section class="experience" id="experience">
+    <section class="experience" id="experience" data-scroll-reveal="true">
         <div class="container">
             <h2 class="section-title">Experience & Internships</h2>
             <div class="timeline">
@@ -377,7 +466,7 @@
     </section>
 
     <!-- Achievements Section -->
-    <section class="achievements" id="achievements">
+    <section class="achievements" id="achievements" data-scroll-reveal="true">
         <div class="container">
             <h2 class="section-title">Achievements</h2>
             <div class="achievements-grid">
@@ -445,7 +534,7 @@
     </section>
 
     <!-- Certifications Section -->
-    <section class="certifications" id="certifications">
+    <section class="certifications" id="certifications" data-scroll-reveal="true">
         <div class="container">
             <h2 class="section-title">Certifications</h2>
             <div class="certifications-grid">
@@ -497,7 +586,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="contact" id="contact">
+    <section class="contact" id="contact" data-scroll-reveal="true">
         <div class="container">
             <h2 class="section-title">Get In Touch</h2>
             <p class="contact-intro">I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology. Feel free to reach out!</p>

@@ -1,6 +1,38 @@
-// Portfolio JavaScript - Enhanced with Theme Toggle & 3D Visuals
+// Portfolio JavaScript - Enhanced with Theme Toggle, Terminal, Skill Graph & More
 
 document.addEventListener('DOMContentLoaded', function() {
+    // Check for WebGL support
+    const hasWebGL = (function() {
+        try {
+            const canvas = document.createElement('canvas');
+            return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+        } catch(e) {
+            return false;
+        }
+    })();
+
+    if (!hasWebGL) {
+        document.body.classList.add('webgl-unsupported');
+    }
+
+    // Custom Cursor
+    initCustomCursor();
+
+    // Kinetic Typography
+    initKineticTypography();
+
+    // Scroll Reveal
+    initScrollReveal();
+
+    // Terminal
+    initTerminal();
+
+    // Skill Graph
+    initSkillGraph();
+
+    // Parallax
+    initParallax();
+
     // Theme Toggle Functionality
     const themeToggle = document.getElementById('themeToggle');
     const body = document.body;
@@ -22,7 +54,17 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Mobile Navigation Toggle
+    // Ambient Background Music Toggle
+    initMusicToggle();
+
+    // Go to Start Button
+    initGoToStart();
+
+    // Terminal Guide Popup
+    initTerminalGuide();
+
+    // Terminal Hint Tooltip
+    initTerminalHint();
     const navToggle = document.querySelector('.nav-toggle');
     const navMenu = document.querySelector('.nav-menu');
 
@@ -490,3 +532,587 @@ function updateParticleColors(theme) {
     particles.geometry.attributes.color.needsUpdate = true;
     lines.material.color.setHex(theme === 'dark' ? 0x00d4aa : 0x00886a);
 }
+
+// Custom Cursor - Micro Interaction
+function initCustomCursor() {
+    // Skip on touch devices
+    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+        return;
+    }
+
+    const cursor = document.createElement('div');
+    cursor.className = 'custom-cursor';
+    document.body.appendChild(cursor);
+
+    const dot = document.createElement('div');
+    dot.className = 'cursor-dot';
+    document.body.appendChild(dot);
+
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+    let dotX = 0, dotY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+        // Smooth cursor follow
+        cursorX += (mouseX - cursorX) * 0.15;
+        cursorY += (mouseY - cursorY) * 0.15;
+        dotX += (mouseX - dotX) * 0.3;
+        dotY += (mouseY - dotY) * 0.3;
+
+        cursor.style.left = cursorX + 'px';
+        cursor.style.top = cursorY + 'px';
+        dot.style.left = dotX + 'px';
+        dot.style.top = dotY + 'px';
+
+        requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+
+    // Hover effects
+    const interactiveElements = document.querySelectorAll('a, button, .btn, .skill-tag, .project-card, .achievement-card, .certification-card, .stat-card, .timeline-item');
+
+    interactiveElements.forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    // Hide cursor when leaving window
+    document.addEventListener('mouseleave', () => {
+        cursor.style.opacity = '0';
+        dot.style.opacity = '0';
+    });
+
+    document.addEventListener('mouseenter', () => {
+        cursor.style.opacity = '1';
+        dot.style.opacity = '1';
+    });
+}
+
+// Kinetic Typography
+function initKineticTypography() {
+    const kineticElements = document.querySelectorAll('.kinetic-text');
+
+    kineticElements.forEach(el => {
+        const text = el.getAttribute('data-text') || el.textContent;
+        el.setAttribute('data-text', text);
+        el.textContent = '';
+    });
+}
+
+// Scroll Reveal
+function initScrollReveal() {
+    const revealElements = document.querySelectorAll('[data-scroll-reveal="true"]');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => observer.observe(el));
+}
+
+// Terminal Functionality
+function initTerminal() {
+    const terminalToggle = document.getElementById('terminalToggle');
+    const terminalOverlay = document.getElementById('terminalOverlay');
+    const terminalClose = document.getElementById('terminalClose');
+    const terminalInput = document.getElementById('terminalInput');
+    const terminalBody = document.getElementById('terminalBody');
+
+    if (!terminalToggle || !terminalOverlay) return;
+
+    // Commands
+    const commands = {
+        'about': () => {
+            navigateTo('about');
+            return 'Navigating to About section...';
+        },
+        'skills': () => {
+            navigateTo('skills');
+            return 'Navigating to Skills section...';
+        },
+        'projects': () => {
+            navigateTo('projects');
+            return 'Navigating to Projects section...';
+        },
+        'experience': () => {
+            navigateTo('experience');
+            return 'Navigating to Experience section...';
+        },
+        'achievements': () => {
+            navigateTo('achievements');
+            return 'Navigating to Achievements section...';
+        },
+        'certifications': () => {
+            navigateTo('certifications');
+            return 'Navigating to Certifications section...';
+        },
+        'contact': () => {
+            navigateTo('contact');
+            return 'Navigating to Contact section...';
+        },
+        'help': () => null,
+        'clear': () => {
+            const output = terminalBody.querySelector('.terminal-output');
+            if (output) output.remove();
+            return 'Terminal cleared';
+        },
+        'ls': () => {
+            return 'about  skills  projects  experience  achievements  contact';
+        },
+        'whoami': () => {
+            return 'visitor@peeyush-portfolio';
+        }
+    };
+
+    function navigateTo(sectionId) {
+        const targetElement = document.querySelector('#' + sectionId);
+        if (targetElement) {
+            const navHeight = document.querySelector('.navbar').offsetHeight;
+            const targetPosition = targetElement.offsetTop - navHeight;
+            window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+            });
+        }
+        closeTerminal();
+    }
+
+    function openTerminal() {
+        terminalOverlay.classList.add('active');
+        terminalInput.focus();
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeTerminal() {
+        terminalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    terminalToggle.addEventListener('click', openTerminal);
+    terminalClose.addEventListener('click', closeTerminal);
+
+    terminalOverlay.addEventListener('click', (e) => {
+        if (e.target === terminalOverlay) closeTerminal();
+    });
+
+    // Keyboard shortcut to toggle terminal
+    document.addEventListener('keydown', (e) => {
+        if (e.key === '`' && e.shiftKey) {
+            e.preventDefault();
+            if (terminalOverlay.classList.contains('active')) {
+                closeTerminal();
+            } else {
+                openTerminal();
+            }
+        }
+        if (e.key === 'Escape' && terminalOverlay.classList.contains('active')) {
+            closeTerminal();
+        }
+    });
+
+    terminalInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            const command = terminalInput.value.trim().toLowerCase();
+            if (!command) return;
+
+            // Add command to output
+            addToTerminalOutput(command);
+
+            // Process command
+            if (commands[command]) {
+                const result = commands[command]();
+                if (result !== null) {
+                    setTimeout(() => {
+                        addToTerminalOutput(result, false);
+                    }, 200);
+                }
+            } else {
+                setTimeout(() => {
+                    addToTerminalOutput(`Command not found: ${command}. Type 'help' for available commands.`, true);
+                }, 200);
+            }
+
+            terminalInput.value = '';
+        }
+    });
+
+    function addToTerminalOutput(text, isError = false) {
+        let output = terminalBody.querySelector('.terminal-output');
+        if (!output) {
+            output = document.createElement('div');
+            output.className = 'terminal-output';
+            terminalBody.insertBefore(output, terminalBody.querySelector('.terminal-input-line'));
+        }
+
+        const line = document.createElement('div');
+        line.className = isError ? 'terminal-error' : 'terminal-response';
+        line.textContent = text;
+        output.appendChild(line);
+
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+}
+
+// Skill Graph Visualization
+function initSkillGraph() {
+    const canvas = document.getElementById('skillGraph');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const infoPanel = document.getElementById('skillInfoPanel');
+    const skillTitle = document.getElementById('skillTitle');
+    const skillDescription = document.getElementById('skillDescription');
+
+    // Skill data - organized as a network graph
+    const skills = {
+        nodes: [
+            { id: 'core', x: 0, y: 0, radius: 35, color: '#00d4aa', label: 'Core', description: 'Foundation in Computer Science with focus on algorithms, data structures, and system design.' },
+            { id: 'cpp', x: -150, y: -80, radius: 22, color: '#00b894', label: 'C++', description: 'Proficient in competitive programming with 1000+ problems solved. Strong understanding of STL and optimization.' },
+            { id: 'python', x: 150, y: -80, radius: 25, color: '#00b894', label: 'Python', description: 'Used for machine learning, automation, and data analysis. Familiar with popular libraries.' },
+            { id: 'react', x: -120, y: 60, radius: 24, color: '#00b894', label: 'React.js', description: 'Building modern, responsive web applications with hooks, context, and state management.' },
+            { id: 'node', x: 0, y: 100, radius: 24, color: '#00b894', label: 'Node.js', description: 'Server-side JavaScript for building scalable network applications and APIs.' },
+            { id: 'mongodb', x: 120, y: 60, radius: 22, color: '#00b894', label: 'MongoDB', description: 'NoSQL database design and implementation for flexible, scalable data storage.' },
+            { id: 'ml', x: 0, y: -140, radius: 28, color: '#00d4aa', label: 'ML', description: 'Machine learning fundamentals including supervised learning, neural networks, and model evaluation.' },
+            { id: 'cp', x: -180, y: 0, radius: 20, color: '#00b894', label: 'CP', description: 'Competitive programming on LeetCode (1850+ rating), Codeforces, and CodeChef.' }
+        ],
+        connections: [
+            ['core', 'cpp'], ['core', 'python'], ['core', 'react'], ['core', 'node'], ['core', 'mongodb'], ['core', 'ml'], ['core', 'cp'],
+            ['cpp', 'cp'], ['python', 'ml'], ['react', 'node'], ['node', 'mongodb']
+        ]
+    };
+
+    let canvasRect, centerX, centerY;
+    let hoveredNode = null;
+    let animationFrame = 0;
+
+    function resizeCanvas() {
+        const container = canvas.parentElement;
+        canvas.width = container.offsetWidth;
+        canvas.height = container.offsetHeight;
+        canvasRect = canvas.getBoundingClientRect();
+        centerX = canvas.width / 2;
+        centerY = canvas.height / 2;
+
+        // Reposition nodes relative to center
+        skills.nodes.forEach(node => {
+            node.screenX = centerX + node.x * (canvas.width / 800);
+            node.screenY = centerY + node.y * (canvas.height / 600);
+        });
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw connections
+        ctx.strokeStyle = 'rgba(0, 212, 170, 0.2)';
+        ctx.lineWidth = 1;
+
+        skills.connections.forEach(([fromId, toId]) => {
+            const from = skills.nodes.find(n => n.id === fromId);
+            const to = skills.nodes.find(n => n.id === toId);
+            if (from && to) {
+                ctx.beginPath();
+                ctx.moveTo(from.screenX, from.screenY);
+                ctx.lineTo(to.screenX, to.screenY);
+                ctx.stroke();
+            }
+        });
+
+        // Draw nodes
+        skills.nodes.forEach(node => {
+            const isHovered = hoveredNode === node;
+            const pulseRadius = node.radius + Math.sin(animationFrame * 0.05 + node.x) * 2;
+
+            // Outer glow
+            const gradient = ctx.createRadialGradient(
+                node.screenX, node.screenY, 0,
+                node.screenX, node.screenY, pulseRadius * 1.5
+            );
+            gradient.addColorStop(0, node.color + '40');
+            gradient.addColorStop(1, 'transparent');
+
+            ctx.beginPath();
+            ctx.arc(node.screenX, node.screenY, pulseRadius * 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Main circle
+            ctx.beginPath();
+            ctx.arc(node.screenX, node.screenY, isHovered ? pulseRadius + 5 : pulseRadius, 0, Math.PI * 2);
+            ctx.fillStyle = node.color;
+            ctx.fill();
+
+            // Label
+            ctx.fillStyle = '#f0f0f5';
+            ctx.font = '12px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(node.label, node.screenX, node.screenY);
+        });
+
+        animationFrame++;
+        requestAnimationFrame(draw);
+    }
+
+    function handleMouseMove(e) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        hoveredNode = null;
+        skills.nodes.forEach(node => {
+            const dx = x - node.screenX;
+            const dy = y - node.screenY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < node.radius + 10) {
+                hoveredNode = node;
+            }
+        });
+
+        // Update info panel
+        if (hoveredNode && infoPanel && skillTitle && skillDescription) {
+            infoPanel.classList.add('active');
+            skillTitle.textContent = hoveredNode.label;
+            skillDescription.textContent = hoveredNode.description;
+        } else if (infoPanel) {
+            infoPanel.classList.remove('active');
+        }
+    }
+
+    canvas.addEventListener('mousemove', handleMouseMove);
+    canvas.addEventListener('mouseleave', () => {
+        hoveredNode = null;
+        if (infoPanel) infoPanel.classList.remove('active');
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    draw();
+}
+
+// Parallax Effects
+function initParallax() {
+    const hero = document.querySelector('.hero');
+    const hero3DObject = document.getElementById('hero3DObject');
+    const particleSphere = document.getElementById('particleSphere');
+
+    if (!hero) return;
+
+    let ticking = false;
+
+    function updateParallax() {
+        const scrolled = window.pageYOffset;
+        const heroHeight = hero.offsetHeight;
+
+        // Parallax for hero content
+        const heroContent = document.querySelector('.hero-content');
+        if (heroContent && scrolled < heroHeight) {
+            heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+            heroContent.style.opacity = 1 - (scrolled / heroHeight) * 1.5;
+        }
+
+        // Parallax for 3D objects
+        if (hero3DObject && scrolled < heroHeight) {
+            hero3DObject.style.transform = `translateY(calc(-50% + ${scrolled * 0.15}px)) translateX(${scrolled * 0.05}px)`;
+        }
+
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            requestAnimationFrame(updateParallax);
+            ticking = true;
+        }
+    });
+}
+
+// Ambient Background Music Toggle
+function initMusicToggle() {
+    const musicToggle = document.getElementById('musicToggle');
+    const ambientMusic = document.getElementById("ambientMusic");
+    ambientMusic.volume = 0.15;
+
+    let musicStarted = false;
+
+    function startMusicOnce() {
+        if (!musicStarted) {
+            ambientMusic.play().catch(() => {});
+            musicStarted = true;
+        }
+    }
+
+    // Start music on first user interaction
+    document.addEventListener("click", startMusicOnce, { once: true });
+    document.addEventListener("scroll", startMusicOnce, { once: true });
+    document.addEventListener("keydown", startMusicOnce, { once: true });
+
+
+    
+    if (!musicToggle || !ambientMusic) return;
+    
+    // Check for saved preference or default to OFF
+    const savedMusicState = localStorage.getItem('musicEnabled');
+    let isMusicEnabled = savedMusicState === 'true';
+    
+    // Set initial state
+    if (isMusicEnabled) {
+        musicToggle.classList.add('active');
+    }
+    
+    // Set volume low and non-distracting
+    ambientMusic.volume = 0.15;
+    
+    // Note: User needs to provide a music file path
+    // For demo purposes, we'll set up the toggle functionality
+    musicToggle.addEventListener('click', function() {
+        isMusicEnabled = !isMusicEnabled;
+        
+        if (isMusicEnabled) {
+            musicToggle.classList.add('active');
+            localStorage.setItem('musicEnabled', 'true');
+            // Attempt to play (will work once a valid src is set)
+            ambientMusic.play().catch(() => {
+                console.log('Music file not found. Please add an ambient music file.');
+            });
+        } else {
+            musicToggle.classList.remove('active');
+            localStorage.setItem('musicEnabled', 'false');
+            ambientMusic.pause();
+        }
+    });
+}
+
+// Go to Start Button
+function initGoToStart() {
+    const goToStartBtn = document.getElementById('goToStart');
+    
+    if (!goToStartBtn) return;
+    
+    // Show/hide button based on scroll position
+    function toggleGoToStart() {
+        if (window.pageYOffset > 300) {
+            goToStartBtn.classList.add('visible');
+        } else {
+            goToStartBtn.classList.remove('visible');
+        }
+    }
+    
+    window.addEventListener('scroll', toggleGoToStart);
+    toggleGoToStart(); // Check initial state
+    
+    // Scroll to top on click
+    goToStartBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
+
+// Terminal Hint Tooltip (shows once, dismissible)
+function initTerminalHint() {
+    const terminalHint = document.getElementById('terminalHint');
+    const terminalHintDismiss = document.getElementById('terminalHintDismiss');
+    const terminalToggle = document.getElementById('terminalToggle');
+    
+    if (!terminalHint || !terminalHintDismiss) return;
+    
+    // Check if hint was already dismissed
+    const hintDismissed = localStorage.getItem('terminalHintDismissed');
+    
+    if (hintDismissed !== 'true') {
+        // Show hint after a short delay
+        setTimeout(() => {
+            terminalHint.classList.add('visible');
+        }, 2000);
+        
+        // Dismiss on click
+        terminalHintDismiss.addEventListener('click', function() {
+            terminalHint.classList.remove('visible');
+            localStorage.setItem('terminalHintDismissed', 'true');
+        });
+        
+        // Dismiss when terminal is opened
+        if (terminalToggle) {
+            terminalToggle.addEventListener('click', function() {
+                terminalHint.classList.remove('visible');
+                localStorage.setItem('terminalHintDismissed', 'true');
+            });
+        }
+        
+        // Auto-dismiss after 8 seconds
+        setTimeout(() => {
+            terminalHint.classList.remove('visible');
+        }, 10000);
+    }
+}
+
+// Terminal Guide Popup (first visit only)
+function initTerminalGuide() {
+    const guidePopup = document.getElementById('terminalGuidePopup');
+    const guideDismiss = document.getElementById('terminalGuideDismiss');
+    
+    if (!guidePopup || !guideDismiss) return;
+    
+    // Check if guide was already dismissed
+    const guideDismissed = localStorage.getItem('terminalGuideDismissed');
+    
+    if (guideDismissed !== 'true') {
+        // Show guide after a short delay
+        setTimeout(() => {
+            guidePopup.classList.add('visible');
+        }, 3000);
+        
+        // Dismiss on click
+        guideDismiss.addEventListener('click', function() {
+            guidePopup.classList.remove('visible');
+            localStorage.setItem('terminalGuideDismissed', 'true');
+        });
+        
+        // Auto-dismiss after 12 seconds
+        setTimeout(() => {
+            guidePopup.classList.remove('visible');
+        }, 15000);
+    }
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const popup = document.getElementById("terminalGuidePopup");
+    const dismissBtn = document.getElementById("terminalGuideDismiss");
+
+    if (!popup || !dismissBtn) {
+        console.warn("Terminal guide elements not found");
+        return;
+    }
+
+    const seen = localStorage.getItem("terminalGuideSeen");
+
+    if (!seen) {
+        popup.style.display = "flex";
+        popup.style.opacity = "1";
+        popup.style.visibility = "visible";
+        popup.style.pointerEvents = "auto";
+        popup.style.zIndex = "99999";
+    }
+
+    dismissBtn.addEventListener("click", () => {
+        popup.style.display = "none";
+        localStorage.setItem("terminalGuideSeen", "true");
+    });
+});
+
