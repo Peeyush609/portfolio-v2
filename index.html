@@ -3,302 +3,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Peeyush Gupta - B.Tech CSE Student at NSUT | Software Developer | Machine Learning Enthusiast">
-    <title>Peeyush Gupta | Portfolio</title>
+    <title>Peeyush Gupta | Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" data-scrolled="false">
-        <div class="nav-container">
-            <a href="#" class="nav-logo">PG</a>
-            <div class="nav-right">
-                <button class="terminal-toggle" id="terminalToggle" aria-label="Toggle terminal" title="Press ~ or click to open terminal">
-                    <i class="fas fa-terminal"></i>
-                </button>
-                <!-- Terminal Hint Tooltip -->
-                <div class="terminal-hint" id="terminalHint">
-                    <span class="terminal-hint-text">Try: type 'projects', 'about', 'skills'...</span>
-                    <button class="terminal-hint-dismiss" id="terminalHintDismiss">&times;</button>
-                </div>
-                <!-- Ambient Music Toggle -->
-                <button class="music-toggle" id="musicToggle" aria-label="Toggle background music" title="Toggle ambient music">
-                    <i class="fas fa-music"></i>
-                    <span class="music-off-icon"><i class="fas fa-volume-mute"></i></span>
-                </button>
-                <!-- Go to Start Button -->
-                <button class="go-to-start" id="goToStart" aria-label="Go to start" title="Go to top">
-                    <i class="fas fa-arrow-up"></i>
-                </button>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <span class="theme-icon sun"><i class="fas fa-sun"></i></span>
-                    <span class="theme-icon moon"><i class="fas fa-moon"></i></span>
-                </button>
-                <ul class="nav-menu nav-menu-visible">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#achievements">Achievements</a></li>
-                    <li><a href="#certifications">Certifications</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <button class="nav-toggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </nav>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+    
+    <!-- Cursor Light Effect -->
+    <div class="cursor-light"></div>
 
-    <!-- Terminal Overlay -->
-    <div class="terminal-overlay" id="terminalOverlay">
-        <div class="terminal-window">
-            <div class="terminal-header">
-                <div class="terminal-controls">
-                    <span class="terminal-dot red"></span>
-                    <span class="terminal-dot yellow"></span>
-                    <span class="terminal-dot green"></span>
-                </div>
-                <div class="terminal-title">developer@peeyush:~/portfolio</div>
-                <button class="terminal-close" id="terminalClose"><i class="fas fa-times"></i></button>
-            </div>
-            <div class="terminal-body" id="terminalBody">
-                <div class="terminal-output">
-                    <div class="terminal-line">
-                        <span class="terminal-prompt">$</span>
-                        <span class="terminal-command">help</span>
-                    </div>
-                    <div class="terminal-help">
-                        <p>Available commands:</p>
-                        <ul>
-                            <li><kbd>about</kbd> - Navigate to About section</li>
-                            <li><kbd>skills</kbd> - View technical skills</li>
-                            <li><kbd>projects</kbd> - See featured projects</li>
-                            <li><kbd>experience</kbd> - Work experience</li>
-                            <li><kbd>achievements</kbd> - Achievements & awards</li>
-                            <li><kbd>contact</kbd> - Get in touch</li>
-                            <li><kbd>clear</kbd> - Clear terminal</li>
-                            <li><kbd>help</kbd> - Show this message</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="terminal-input-line">
-                    <span class="terminal-prompt">visitor@peeyush:~$</span>
-                    <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" spellcheck="false" autofocus>
-                </div>
-            </div>
-        </div>
+    <!-- Wave Background -->
+    <div class="wave-bg">
+        <svg viewBox="0 0 1440 800" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="waveGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(196, 112, 75, 0.03)"/>
+                    <stop offset="100%" stop-color="rgba(107, 123, 140, 0.02)"/>
+                </linearGradient>
+                <linearGradient id="waveGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="rgba(196, 112, 75, 0.025)"/>
+                    <stop offset="50%" stop-color="rgba(107, 123, 140, 0.015)"/>
+                    <stop offset="100%" stop-color="rgba(196, 112, 75, 0.02)"/>
+                </linearGradient>
+            </defs>
+            <path class="wave1" d="M0,300 C300,180 600,420 900,300 C1200,180 1440,320 1440,320 L1440,800 L0,800 Z" fill="url(#waveGradient1)"/>
+            <path class="wave2" d="M0,400 C400,280 700,520 1100,400 C1300,320 1440,380 1440,380 L1440,800 L0,800 Z" fill="url(#waveGradient2)"/>
+        </svg>
     </div>
 
-    <!-- Ambient Background Music (OFF by default) -->
-    <audio id="ambientMusic" loop>
-        <source src="./assets/bgm.mp3" type="audio/mp3">
-    </audio>
+    <!-- Gradient Blobs -->
+    <div class="gradient-blob blob-1"></div>
+    <div class="gradient-blob blob-2"></div>
+    <div class="gradient-blob blob-3"></div>
 
+    <!-- Grain Texture -->
+    <div class="grain"></div>
 
-    <!-- Terminal Guide Popup -->
-    <div class="terminal-guide-popup" id="terminalGuidePopup">
-        <div class="terminal-guide-content">
-            <div class="terminal-guide-header">
-                <i class="fas fa-terminal"></i>
-                <span>Portfolio Guide</span>
-            </div>
-            <div class="terminal-guide-body">
-                <p>Navigate this portfolio using the terminal!</p>
-                <p class="terminal-guide-hint">Try typing: <code>about</code>, <code>projects</code>, <code>skills</code>, or <code>contact</code></p>
-                <p class="terminal-guide-hint">Or click the terminal icon <i class="fas fa-terminal"></i> to open</p>
-            </div>
-            <button class="terminal-guide-dismiss" id="terminalGuideDismiss">Got it!</button>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-text">LET IT COOK</div>
         </div>
     </div>
-
-    <!-- 3D Particle Sphere Background -->
-    <canvas id="particleSphere" class="particle-sphere"></canvas>
 
     <!-- Hero Section -->
-    <section class="hero" id="hero" data-parallax="true">
-        <div class="hero-bg-grid"></div>
-        <div class="hero-3d-object" id="hero3DObject">
-            <div class="floating-card">
-                <div class="card-content">
-                    <div class="card-icon"><i class="fas fa-code"></i></div>
-                    <span class="card-text">Full Stack Developer</span>
-                </div>
-            </div>
-            <div class="floating-card card-2">
-                <div class="card-content">
-                    <div class="card-icon"><i class="fas fa-brain"></i></div>
-                    <span class="card-text">ML Enthusiast</span>
-                </div>
-            </div>
-            <div class="floating-card card-3">
-                <div class="card-content">
-                    <div class="card-icon"><i class="fas fa-trophy"></i></div>
-                    <span class="card-text">Top 5 CSE</span>
-                </div>
-            </div>
-            <div class="floating-card card-4">
-                <div class="card-content">
-                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
-                    <span class="card-text">Competitive Programmer</span>
-                </div>
-            </div>
+    <section class="hero" id="home">
+        <!-- Background Canvas -->
+        <canvas id="hero-canvas"></canvas>
+        
+        <!-- Background Grid -->
+        <div class="hero-grid"></div>
+        
+        <!-- Floating Code Fragments -->
+        <div class="code-fragment" style="top: 15%; left: 10%; animation-delay: 0s;">
+            <span>const</span> dev = &#123;&#125;;
         </div>
+        <div class="code-fragment" style="top: 25%; right: 12%; animation-delay: 1s;">
+            <span>import</span> &#123; creativity &#125;
+        </div>
+        <div class="code-fragment" style="bottom: 30%; left: 8%; animation-delay: 2s;">
+            <span>function</span> build()
+        </div>
+        <div class="code-fragment" style="bottom: 20%; right: 10%; animation-delay: 0.5s;">
+            npm <span>start</span> --force
+        </div>
+        
+        <!-- Hero Content -->
         <div class="hero-content">
-            <div class="hero-text">
-                <p class="hero-greeting">Hello, I'm</p>
-                <h1 class="hero-name">Peeyush Gupta</h1>
-                <h2 class="hero-role">B.Tech Computer Science Engineer</h2>
-                <p class="hero-summary">A Top 5 CSE student at NSUT (Top 50 university-wide) with a passion for building scalable software solutions. Specialized in full-stack development, machine learning, and competitive programming.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="mailto:peeyushgupta609@gmail.com" class="btn btn-secondary">Contact Me</a>
-                </div>
-                <div class="hero-social">
-                    <a href="https://linkedin.com/in/peeyushgupta06" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/Peeyush609" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="mailto:peeyushgupta609@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                </div>
+            <h1 class="hero-name">
+                <span class="name-char" style="animation-delay: 0.1s">P</span>
+                <span class="name-char" style="animation-delay: 0.15s">E</span>
+                <span class="name-char" style="animation-delay: 0.2s">E</span>
+                <span class="name-char" style="animation-delay: 0.25s">Y</span>
+                <span class="name-char" style="animation-delay: 0.3s">U</span>
+                <span class="name-char" style="animation-delay: 0.35s">S</span>
+                <span class="name-char" style="animation-delay: 0.4s">H</span>
+            </h1>
+            <h1 class="hero-name hero-name-last">
+                <span class="name-char" style="animation-delay: 0.5s">G</span>
+                <span class="name-char" style="animation-delay: 0.55s">U</span>
+                <span class="name-char" style="animation-delay: 0.6s">P</span>
+                <span class="name-char" style="animation-delay: 0.65s">T</span>
+                <span class="name-char" style="animation-delay: 0.7s">A</span>
+            </h1>
+            
+            <div class="hero-intro">
+                <p class="hero-role">Full Stack Developer | Machine Learning Enthusiast | Software Engineer Intern @ Microsoft</p>
+                <!-- <p class="hero-role">Machine Learning Enthusiast</p> -->
+                <!-- <p class="hero-role">Software Engineer Intern @ Microsoft</p> -->
             </div>
-            <div class="hero-visual">
-                <div class="hero-code">
-                    <div class="code-header">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
-                        <span class="file-name">developer.js</span>
-                    </div>
-                    <pre class="code-content"><code><span class="keyword">const</span> <span class="variable">developer</span> = {
-  <span class="property">name</span>: <span class="string">"Peeyush Gupta"</span>,
-  <span class="property">university</span>: <span class="string">"NSUT"</span>,
-  <span class="property">cgpa</span>: <span class="number">8.91</span>,
-  <span class="property">skills</span>: [<span class="string">"MERN Stack"</span>, <span class="string">"ML"</span>, <span class="string">"CP"</span>],
-  <span class="property">passion</span>: <span class="string">"Building Impactful Solutions"</span>,
-  <span class="property">leetcode</span>: <span class="number">1850+</span>,
-  <span class="property">status</span>: <span class="string">"Open to Opportunities"</span>
-};</code></pre>
-                </div>
+            
+            <div class="hero-buttons">
+                <a href="#projects" class="btn-hero btn-primary">View Work</a>
+                <a href="#contact" class="btn-hero btn-outline">Get in Touch</a>
             </div>
         </div>
-        <div class="scroll-indicator">
-            <span>Scroll to explore</span>
-            <i class="fas fa-chevron-down"></i>
+        
+        <div class="scroll-hint">
+            <span>SCROLL</span>
+            <div class="scroll-line"></div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section class="about" id="about" data-scroll-reveal="true">
+    <section class="about" id="about">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>I'm a <strong>B.Tech Computer Science Engineering</strong> student at <strong>Netaji Subhas University of Technology (NSUT)</strong>, currently maintaining a <strong>CGPA of 8.91</strong>. My academic excellence is reflected in my ranking — <strong>Top 5 in CSE</strong> and <strong>Top 50 university-wide</strong> among 2,000+ students.</p>
-                    
-                    <p>My journey in technology is driven by a deep curiosity for solving complex problems. As an <strong>incoming SDE Intern at Microsoft</strong> (Summer 2026), I'm eager to apply my skills in real-world software development. I've already gained hands-on experience through internships at <strong>C-DAC Noida (Cybersecurity)</strong> and <strong>Airports Authority of India</strong>, where I worked on MERN stack applications.</p>
-                    
-                    <p>With over <strong>1,000 problems solved</strong> across LeetCode (1850+ rating, Knight) and competitive programming profiles on Codeforces and CodeChef, I constantly challenge myself to think algorithmically and optimize solutions.</p>
-                    
-                    <p>Beyond academics, I'm an active <strong>NSS volunteer</strong> with 100+ hours of community service, believing that technology should serve humanity.</p>
-                    
-                    <p>I'm always open to exciting opportunities in <strong>software development, machine learning, and cybersecurity</strong>. Let's connect and build something impactful together!</p>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <span class="stat-number">8.91</span>
-                        <span class="stat-label">CGPA</span>
-                        <span class="stat-detail">B.Tech CSE @ NSUT</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number">Top 5</span>
-                        <span class="stat-label">CSE Rank</span>
-                        <span class="stat-detail">Among 2000+ students</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number">1850+</span>
-                        <span class="stat-label">LeetCode Rating</span>
-                        <span class="stat-detail">Knight Level</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number">1000+</span>
-                        <span class="stat-label">Problems Solved</span>
-                        <span class="stat-detail">LeetCode + GFG</span>
+            <header class="section-header">
+                <span class="section-num">01</span>
+                <h2 class="section-">ABOUT</h2>
+            </header>
+            <div class="about-grid">
+                <div class="about-content">
+                    <p class="about-lead">
+                        Computer Science Engineering student at <strong>Netaji Subhas University of Technology</strong> passionate about building scalable solutions and exploring AI & software development.
+                    </p>
+                    <p class="about-text">
+                        Preparing for my <strong>SDE Internship at Microsoft</strong> (June 2026), with hands-on experience from <strong>C-DAC Noida</strong> in cybersecurity and the <strong>Airports Authority of India</strong> in full-stack development. My expertise spans the MERN stack, Python, and Machine Learning.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-num">Top 5</span>
+                            <span class="stat-label">CSE @ NSUT</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num">1850+</span>
+                            <span class="stat-label">LeetCode Rating</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num">1000+</span>
+                            <span class="stat-label">Problems Solved</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num">8.91</span>
+                            <span class="stat-label">CGPA</span>
+                        </div>
                     </div>
                 </div>
+                <aside class="about-card">
+                    <h3 class="card-title">Experience</h3>
+                    <div class="experience-list">
+                        <div class="exp-item">
+                            <div class="exp-header">
+                                <span class="exp-company">Microsoft</span>
+                                <span class="exp-period">Jun 2026 - Jul 2026</span>
+                            </div>
+                            <p class="exp-role">Incoming SDE Intern</p>
+                        </div>
+                        <div class="exp-item">
+                            <div class="exp-header">
+                                <span class="exp-company">C-DAC Noida</span>
+                                <span class="exp-period">Jul 2025 - Aug 2025</span>
+                            </div>
+                            <p class="exp-role">Ethical Hacking & Penetration Testing</p>
+                        </div>
+                        <div class="exp-item">
+                            <div class="exp-header">
+                                <span class="exp-company">AAI, New Delhi</span>
+                                <span class="exp-period">Jun 2025 - Jul 2025</span>
+                            </div>
+                            <p class="exp-role">IT Intern - Full Stack Development</p>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </div>
     </section>
 
     <!-- Skills Section -->
-    <section class="skills" id="skills" data-scroll-reveal="true">
+    <section class="skills" id="skills">
         <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-visualization">
-                <canvas id="skillGraph" class="skill-graph"></canvas>
-                <div class="skill-info-panel" id="skillInfoPanel">
-                    <div class="skill-info-content">
-                        <h3 id="skillTitle">Hover over nodes</h3>
-                        <p id="skillDescription">Explore skill connections</p>
+            <header class="section-header">
+                <span class="section-num">02</span>
+                <h2 class="section-title">SKILLS</h2>
+            </header>
+            <div class="skills-layout">
+                <div class="skills-list">
+                    <div class="skill-group">
+                        <h3 class="skill-title">Languages</h3>
+                        <div class="skill-tags">
+                            <span class="tag">C++</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">HTML/CSS</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-title">Web Stack</h3>
+                        <div class="skill-tags">
+                            <span class="tag">React.js</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Express.js</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">Tailwind</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-title">ML & AI</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Scikit-learn</span>
+                            <span class="tag">NumPy</span>
+                            <span class="tag">CrewAI</span>
+                            <span class="tag">Agentic AI</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-title">Tools</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Git</span>
+                            <span class="tag">GitHub</span>
+                            <span class="tag">Jupyter</span>
+                            <span class="tag">VS Code</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">C++</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">HTML</span>
-                        <span class="skill-tag">CSS</span>
-                        <span class="skill-tag">JavaScript</span>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3><i class="fas fa-laptop-code"></i> Frameworks & Libraries</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">React.js</span>
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">Express.js</span>
-                        <span class="skill-tag">Tailwind CSS</span>
-                        <span class="skill-tag">MongoDB</span>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3><i class="fas fa-brain"></i> Machine Learning</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Scikit-learn</span>
-                        <span class="skill-tag">NumPy</span>
-                        <span class="skill-tag">TensorFlow</span>
-                        <span class="skill-tag">CrewAI</span>
-                        <span class="skill-tag">Agentic AI</span>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3><i class="fas fa-tools"></i> Tools & Platforms</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub</span>
-                        <span class="skill-tag">Jupyter</span>
-                        <span class="skill-tag">Google Colab</span>
-                        <span class="skill-tag">VS Code</span>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3><i class="fas fa-book"></i> CS Fundamentals</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Data Structures</span>
-                        <span class="skill-tag">Algorithms (DAA)</span>
-                        <span class="skill-tag">Operating Systems</span>
-                        <span class="skill-tag">DBMS</span>
-                        <span class="skill-tag">Computer Architecture</span>
-                        <span class="skill-tag">Software Engineering</span>
+                <div class="skills-visual">
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <pre class="code-block"><code><span class="kwd">const</span> <span class="var">developer</span> = {
+  <span class="key">name</span>: <span class="str">"Peeyush Gupta"</span>,
+  <span class="key">education</span>: <span class="str">"NSUT"</span>,
+  <span class="key">cgpa</span>: <span class="num">8.91</span>,
+  <span class="key">status</span>: <span class="str">"Open to Work"</span>
+};</code></pre>
                     </div>
                 </div>
             </div>
@@ -306,377 +242,193 @@
     </section>
 
     <!-- Projects Section -->
-    <section class="projects" id="projects" data-scroll-reveal="true">
+    <section class="projects" id="projects">
         <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>College Management System</h3>
+            <header class="section-header">
+                <span class="section-num">03</span>
+                <h2 class="section-title">PROJECTS</h2>
+            </header>
+            <div class="projects-list">
+                <article class="project-item">
+                    <div class="project-year">2025</div>
+                    <div class="project-content">
+                        <span class="project-stack">MERN Stack</span>
+                        <h3 class="project-title">College Management System</h3>
+                        <p class="project-desc">
+                            Modular platform for triadic roles, streamlining operations and automating attendance to curtail errors by 20%. Built with React, Node.js, and MongoDB.
+                        </p>
                         <div class="project-links">
-                            <a href="https://github.com/Peeyush609/College-Management-System" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://github.com/Peeyush609/College-Management-System" target="_blank" class="project-link">GitHub →</a>
                         </div>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-badge">MERN Stack</span>
-                        <span class="tech-badge">React.js</span>
-                        <span class="tech-badge">Node.js</span>
-                        <span class="tech-badge">MongoDB</span>
-                    </div>
-                    <p class="project-description">A modular platform designed for triadic roles (Admin, Faculty, Student), streamlining college operations and automating attendance tracking.</p>
-                    <div class="project-highlights">
-                        <h4>Key Features:</h4>
-                        <ul>
-                            <li>Automated attendance system reducing manual errors by 20%</li>
-                            <li>Robust user management with role-based access control</li>
-                            <li>Real-time notification framework for enhanced communication</li>
-                            <li>Scalable architecture built with React, Node.js, and MongoDB</li>
-                        </ul>
-                    </div>
-                    <div class="project-timeline">
-                        <i class="far fa-calendar-alt"></i> June 2025 – July 2025
                     </div>
                 </article>
-
-                <!-- Project 2 -->
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>Driver Drowsiness Detection</h3>
+                <article class="project-item">
+                    <div class="project-year">2025</div>
+                    <div class="project-content">
+                        <span class="project-stack">Machine Learning</span>
+                        <h3 class="project-title">Driver Drowsiness Detection</h3>
+                        <p class="project-desc">
+                            CNN-based real-time drowsiness detection using transfer learning. Reduced false positive rates by 30% with Haar cascade ocular detection.
+                        </p>
                         <div class="project-links">
-                            <a href="https://github.com/Peeyush609/Driver-Drowsiness-Detection" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://github.com/Peeyush609/Driver-Drowsiness-Detection" target="_blank" class="project-link">GitHub →</a>
                         </div>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-badge">Machine Learning</span>
-                        <span class="tech-badge">CNN</span>
-                        <span class="tech-badge">Transfer Learning</span>
-                        <span class="tech-badge">OpenCV</span>
-                    </div>
-                    <p class="project-description">A CNN-based real-time drowsiness detection system using transfer learning to monitor driver alertness and prevent accidents.</p>
-                    <div class="project-highlights">
-                        <h4>Key Features:</h4>
-                        <ul>
-                            <li>Haar cascade ocular detection integrated with live video analytics</li>
-                            <li>30% reduction in false positive identification rates</li>
-                            <li>Validated on MRL Eye Dataset for robustness across diverse scenarios</li>
-                            <li>Real-time alerts for improved driver safety</li>
-                        </ul>
-                    </div>
-                    <div class="project-timeline">
-                        <i class="far fa-calendar-alt"></i> March 2025
                     </div>
                 </article>
-
-                <!-- Project 3 -->
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>Advanced Tic-Tac-Toe Game</h3>
+                <article class="project-item">
+                    <div class="project-year">2024</div>
+                    <div class="project-content">
+                        <span class="project-stack">HTML • CSS • JS</span>
+                        <h3 class="project-title">Advanced Tic-Tac-Toe</h3>
+                        <p class="project-desc">
+                            Augmented Tic-Tac-Toe variant with advanced rulesets. Responsive cross-platform UI attracting 100+ users.
+                        </p>
                         <div class="project-links">
-                            <a href="https://github.com/Peeyush609/Peeyush-s-Tic-Tac-Toe" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                            <a href="https://peeyush609.github.io/Peeyush-s-Tic-Tac-Toe/" target="_blank" aria-label="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://github.com/Peeyush609/Peeyush-s-Tic-Tac-Toe" target="_blank" class="project-link">GitHub</a>
+                            <a href="https://peeyush609.github.io/Peeyush-s-Tic-Tac-Toe/" target="_blank" class="project-link">Live Demo →</a>
                         </div>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-badge">HTML</span>
-                        <span class="tech-badge">CSS</span>
-                        <span class="tech-badge">JavaScript</span>
-                    </div>
-                    <p class="project-description">An augmented Tic-Tac-Toe variant with advanced rule sets, delivering sophisticated and unpredictable strategic gameplay.</p>
-                    <div class="project-highlights">
-                        <h4>Key Features:</h4>
-                        <ul>
-                            <li>Cross-platform responsive UI with intuitive grid indicators</li>
-                            <li>Seamless browser experience with no installation required</li>
-                            <li>Engaging gameplay attracting 100+ users</li>
-                            <li>Clean, modern design with smooth interactions</li>
-                        </ul>
-                    </div>
-                    <div class="project-timeline">
-                        <i class="far fa-calendar-alt"></i> June 2024
                     </div>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section class="experience" id="experience" data-scroll-reveal="true">
+    <!-- Certificates Section -->
+    <section class="certificates" id="certificates">
         <div class="container">
-            <h2 class="section-title">Experience & Internships</h2>
-            <div class="timeline">
-                <!-- Experience 1 -->
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <i class="fas fa-briefcase"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Incoming SDE Intern</h3>
-                            <span class="company">Microsoft</span>
-                        </div>
-                        <span class="timeline-date">June 2026 – July 2026</span>
-                        <p class="timeline-description">Software Development Engineer Intern — role and project details to be finalized.</p>
-                    </div>
-                </div>
-
-                <!-- Experience 2 -->
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Virtual Intern – Ethical Hacking & Penetration Testing</h3>
-                            <span class="company">C-DAC Noida, MeitY GoI</span>
-                        </div>
-                        <span class="timeline-date">July 2025 – August 2025</span>
-                        <p class="timeline-description">Completed intensive training under the Cyber Gyan Project with hands-on exposure to:</p>
-                        <ul class="timeline-details">
-                            <li>Ethical hacking methodologies and best practices</li>
-                            <li>Penetration testing techniques and tools</li>
-                            <li>Cybersecurity fundamentals and threat analysis</li>
-                            <li>Vulnerability assessment and reporting</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experience 3 -->
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <i class="fas fa-plane"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>IT Intern</h3>
-                            <span class="company">Airports Authority of India (AAI), New Delhi</span>
-                        </div>
-                        <span class="timeline-date">June 2025 – July 2025</span>
-                        <p class="timeline-description">Contributed to aviation data management and full-stack development:</p>
-                        <ul class="timeline-details">
-                            <li>Analyzed aviation data storage architectures for scalability</li>
-                            <li>Developed MERN stack applications improving data accessibility</li>
-                            <li>Built platform for retrieving historical and operational Indian airport data</li>
-                            <li>Collaborated with cross-functional teams on data integration</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Achievements Section -->
-    <section class="achievements" id="achievements" data-scroll-reveal="true">
-        <div class="container">
-            <h2 class="section-title">Achievements</h2>
-            <div class="achievements-grid">
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <div class="achievement-content">
-                        <h3>Top 5 CSE Ranking</h3>
-                        <p>Ranked <strong>Top 5 in CSE</strong> and <strong>Top 50 university-wide</strong> among 2,000+ students at NSUT</p>
-                    </div>
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-medal"></i>
-                    </div>
-                    <div class="achievement-content">
-                        <h3>JEE Mains 98+ Percentile</h3>
-                        <p>Scored <strong>98+ percentile</strong> in JEE Mains among 1.1M+ candidates, securing admission to NSUT</p>
-                    </div>
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <div class="achievement-content">
-                        <h3>NSS Volunteer</h3>
-                        <p>Completed <strong>100+ hours</strong> of community service as an active NSS volunteer at NSUT</p>
-                    </div>
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <div class="achievement-content">
-                        <h3>Competitive Programming</h3>
-                        <p>Solved <strong>1000+ problems</strong> on LeetCode (1850+ rating, Knight) and GFG</p>
-                    </div>
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="achievement-content">
-                        <h3>Codeforces</h3>
-                        <p><strong>Pupil rating</strong> (1353) with consistent participation in contests</p>
-                    </div>
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-code-branch"></i>
-                    </div>
-                    <div class="achievement-content">
-                        <h3>CodeChef</h3>
-                        <p><strong>3-star rating</strong> (peak 1683) demonstrating strong algorithmic skills</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section class="certifications" id="certifications" data-scroll-reveal="true">
-        <div class="container">
-            <h2 class="section-title">Certifications</h2>
-            <div class="certifications-grid">
-                <a href="https://drive.google.com/file/d/1SzXxhk-2F_6vZWoN19B9UzrBeJ4AulGV/view?usp=drive_link" target="_blank" class="certification-card">
-                    <div class="cert-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <div class="cert-content">
-                        <h3>Deloitte Australia Cyber Job Simulation</h3>
-                        <p>Forage</p>
-                    </div>
-                    <i class="fas fa-external-link-alt cert-link"></i>
+            <header class="section-header">
+                <span class="section-num">04</span>
+                <h2 class="section-title">CERTIFICATES</h2>
+            </header>
+            <div class="certs-grid">
+                <a href="https://drive.google.com/file/d/1SzXxhk-2F_6vZWoN19B9UzrBeJ4AulGV/view?usp=drive_link" target="_blank" class="cert-item">
+                    <span class="cert-badge">CYBER</span>
+                    <h3 class="cert-title">Deloitte Australia Cyber Job Simulation</h3>
+                    <p class="cert-issuer">Forage</p>
                 </a>
-
-                <a href="https://drive.google.com/file/d/1H51TtYFhXI4mWGnBjNqgNAnVe-ijiZp6/view?usp=sharing" target="_blank" class="certification-card">
-                    <div class="cert-icon">
-                        <i class="fab fa-aws"></i>
-                    </div>
-                    <div class="cert-content">
-                        <h3>Introducing Generative AI with AWS</h3>
-                        <p>Udacity</p>
-                    </div>
-                    <i class="fas fa-external-link-alt cert-link"></i>
+                <a href="https://drive.google.com/file/d/1H51TtYFhXI4mWGnBjNqgNAnVe-ijiZp6/view?usp=sharing" target="_blank" class="cert-item">
+                    <span class="cert-badge">AI</span>
+                    <h3 class="cert-title">Introducing Generative AI with AWS</h3>
+                    <p class="cert-issuer">Udacity</p>
                 </a>
-
-                <a href="https://drive.google.com/file/d/1dit37JkXUIcNxbI99BieJF9J-UzFBeF1/view?usp=drive_link" target="_blank" class="certification-card">
-                    <div class="cert-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <div class="cert-content">
-                        <h3>Supervised Machine Learning: Regression and Classification</h3>
-                        <p>DeepLearning.AI, Stanford Online — Coursera</p>
-                    </div>
-                    <i class="fas fa-external-link-alt cert-link"></i>
+                <a href="https://drive.google.com/file/d/1dit37JkXUIcNxbI99BieJF9J-UzFBeF1/view?usp=drive_link" target="_blank" class="cert-item">
+                    <span class="cert-badge">ML</span>
+                    <h3 class="cert-title">Supervised Machine Learning: Regression and Classification</h3>
+                    <p class="cert-issuer">DeepLearning.AI • Stanford Online</p>
                 </a>
-
-                <a href="https://drive.google.com/file/d/1vDzawO6rCR1HcYbltvkDEVtSJriGAfqN/view?usp=drive_link" target="_blank" class="certification-card">
-                    <div class="cert-icon">
-                        <i class="fas fa-network-wired"></i>
-                    </div>
-                    <div class="cert-content">
-                        <h3>Advanced Learning Algorithms</h3>
-                        <p>DeepLearning.AI, Stanford Online — Coursera</p>
-                    </div>
-                    <i class="fas fa-external-link-alt cert-link"></i>
+                <a href="https://drive.google.com/file/d/1vDzawO6rCR1HcYbltvkDEVtSJriGAfqN/view?usp=drive_link" target="_blank" class="cert-item">
+                    <span class="cert-badge">ML</span>
+                    <h3 class="cert-title">Advanced Learning Algorithms</h3>
+                    <p class="cert-issuer">DeepLearning.AI • Stanford Online</p>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section class="contact" id="contact" data-scroll-reveal="true">
+    <section class="contact" id="contact">
         <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="contact-intro">I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology. Feel free to reach out!</p>
-            
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <a href="mailto:peeyushgupta609@gmail.com" class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Email</h3>
-                            <p>peeyushgupta609@gmail.com</p>
-                        </div>
+            <header class="section-header">
+                <span class="section-num">05</span>
+                <h2 class="section-title">CONTACT</h2>
+            </header>
+            <div class="contact-content">
+                <p class="contact-intro">Let's connect and discuss opportunities.</p>
+                <div class="contact-links">
+                    <a href="mailto:peeyushgupta609@gmail.com" class="contact-item">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">peeyushgupta609@gmail.com</span>
                     </a>
-
-                    <a href="https://linkedin.com/in/peeyushgupta06" target="_blank" class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fab fa-linkedin"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>LinkedIn</h3>
-                            <p>linkedin.com/in/peeyushgupta06</p>
-                        </div>
+                    <a href="tel:+917042023082" class="contact-item">
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-value">+91-7042023082</span>
                     </a>
-
-                    <a href="https://github.com/Peeyush609" target="_blank" class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>GitHub</h3>
-                            <p>github.com/Peeyush609</p>
-                        </div>
+                    <a href="https://linkedin.com/in/peeyushgupta06" target="_blank" class="contact-item">
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">peeyushgupta06</span>
                     </a>
-
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Phone</h3>
-                            <p>+91-7042023082</p>
-                        </div>
-                    </div>
+                    <a href="https://github.com/Peeyush609" target="_blank" class="contact-item">
+                        <span class="contact-label">GitHub</span>
+                        <span class="contact-value">Peeyush609</span>
+                    </a>
+                    <a href="https://leetcode.com/u/peeyushgupta_123/" target="_blank" class="contact-item">
+                        <span class="contact-label">LeetCode</span>
+                        <span class="contact-value">peeyushgupta_123</span>
+                    </a>
                 </div>
-
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-full">
-                        <i class="fas fa-paper-plane"></i> Send Message
-                    </button>
-                </form>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-text">
-                    <p>&copy; 2025 Peeyush Gupta. All rights reserved.</p>
-                    <p>Designed with <i class="fas fa-heart"></i> by Peeyush Gupta</p>
+    <!-- Floating Navigation -->
+    <nav class="nav-bar">
+        <button class="nav-btn active" data-section="home">
+            <span class="nav-dot"></span>
+            <span class="nav-text">Home</span>
+        </button>
+        <button class="nav-btn" data-section="about">
+            <span class="nav-dot"></span>
+            <span class="nav-text">About</span>
+        </button>
+        <button class="nav-btn" data-section="skills">
+            <span class="nav-dot"></span>
+            <span class="nav-text">Skills</span>
+        </button>
+        <button class="nav-btn" data-section="projects">
+            <span class="nav-dot"></span>
+            <span class="nav-text">Projects</span>
+        </button>
+        <button class="nav-btn" data-section="certificates">
+            <span class="nav-dot"></span>
+            <span class="nav-text">Certs</span>
+        </button>
+        <button class="nav-btn" data-section="contact">
+            <span class="nav-dot"></span>
+            <span class="nav-text">Contact</span>
+        </button>
+    </nav>
+
+    <!-- Terminal Button -->
+    <button class="terminal-btn" id="terminalBtn" aria-label="Terminal">
+        <span class="terminal-symbol">>_</span>
+    </button>
+
+    <!-- Terminal -->
+    <div class="terminal" id="terminal">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
                 </div>
-                <div class="footer-social">
-                    <a href="https://linkedin.com/in/peeyushgupta06" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/Peeyush609" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="mailto:peeyushgupta609@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                <span class="terminal-title">Terminal</span>
+                <button class="terminal-close" id="terminalClose" aria-label="Close">&times;</button>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-welcome" id="terminalWelcome">
+                    <p>Type <code>help</code> for available commands.</p>
+                </div>
+                <div class="terminal-output" id="terminalOutput"></div>
+                <div class="terminal-input-wrap">
+                    <span class="terminal-prompt">visitor@portfolio:~$</span>
+                    <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" placeholder="Type command...">
                 </div>
             </div>
         </div>
-    </footer>
+    </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Sound Toggle -->
+    <button class="sound-btn" id="soundBtn" aria-label="Toggle Sound">
+        <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <svg class="icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    </button>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="assets/bgm.mp3" type="audio/mpeg">
+    </audio>
+
     <script src="script.js"></script>
 </body>
 </html>
